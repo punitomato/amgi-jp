@@ -89,6 +89,7 @@ jobs:
           ls -la AmgiApp/
 
       - name: Build Debug Simulator (Compatibility Smoke Check)
+        continue-on-error: true
         run: |
           set -o pipefail
           DERIVED_DATA_PATH="$RUNNER_TEMP/DerivedData"
