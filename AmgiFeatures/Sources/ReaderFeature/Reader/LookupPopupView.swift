@@ -84,7 +84,7 @@ package struct LookupPopupView: View {
     @Shared(.appStorage(ReaderPreferences.Keys.popupAudioSourceTemplate))
     private var audioTemplate: String = ""
     @Shared(.appStorage(ReaderPreferences.Keys.popupAudioPlaybackMode))
-    private var audioPlaybackModeRaw: String = LookupAudioPlaybackMode.interrupt.rawValue
+    private var audioPlaybackModeRaw: String = LookupAudioPlaybackMode.mix.rawValue
     @Shared(.appStorage(ReaderPreferences.Keys.popupAudioAutoplay))
     private var audioAutoplay: Bool = false
 

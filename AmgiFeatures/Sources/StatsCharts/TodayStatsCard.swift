@@ -41,6 +41,8 @@ public struct PeriodStatsCard: View {
         var relearn: Int = 0
         var young: Int = 0
         var mature: Int = 0
+        var filtered: Int = 0
+        var studyDays: Int = 0
     }
 
     private var aggregated: Aggregated {
@@ -53,13 +55,15 @@ public struct PeriodStatsCard: View {
             agg.relearn += Int(rev.relearn)
             agg.young += Int(rev.young)
             agg.mature += Int(rev.mature)
+            agg.filtered += Int(rev.filtered)
+            if StatsFormat.total(rev) > 0 { agg.studyDays += 1 }
         }
         for (dayOffset, t) in reviews.time {
             let day = Int(dayOffset)
             guard day <= 0, abs(day) < limit else { continue }
             agg.timeMillis += UInt64(t.learn) + UInt64(t.relearn) + UInt64(t.young) + UInt64(t.mature) + UInt64(t.filtered)
         }
-        agg.total = agg.learn + agg.relearn + agg.young + agg.mature
+        agg.total = agg.learn + agg.relearn + agg.young + agg.mature + agg.filtered
         return agg
     }
 
@@ -117,10 +121,27 @@ public struct PeriodStatsCard: View {
                 }
                 Divider()
                 HStack(spacing: AmgiSpacing.sm) {
-                    statBadge(L("New"), count: agg.learn, color: palette.cardStateNew)
+                    statBadge(L("Learn"), count: agg.learn, color: palette.cardStateNew)
                     statBadge(L("Relearn"), count: agg.relearn, color: palette.cardStateRelearn)
                     statBadge(L("Young"), count: agg.young, color: palette.cardStateLearning)
                     statBadge(L("Mature"), count: agg.mature, color: palette.cardStateMature)
+                    if agg.filtered > 0 {
+                        statBadge(L("Filtered"), count: agg.filtered, color: palette.textTertiary)
+                    }
+                }
+                Divider()
+                HStack(spacing: AmgiSpacing.sm) {
+                    statItem(title: L("Study days"), value: "\(agg.studyDays)", color: palette.textPrimary)
+                    statItem(
+                        title: L("Avg/day"),
+                        value: agg.studyDays > 0 ? String(format: "%.0f", Double(agg.total) / Double(agg.studyDays)) : "---",
+                        color: palette.textPrimary
+                    )
+                    statItem(
+                        title: L("Time/day"),
+                        value: agg.studyDays > 0 ? formatMillis(agg.timeMillis / UInt64(agg.studyDays)) : "---",
+                        color: palette.textPrimary
+                    )
                 }
             }
         }

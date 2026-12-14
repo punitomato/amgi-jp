@@ -36,6 +36,7 @@ struct ReviewCardArea: View {
     let showNextReviewTime: Bool
     let lookupHighlight: LookupHighlight
     let shortcutsEnabled: Bool
+    let muteAudio: Bool
     @Binding var lookupQuery: String?
 
     @Environment(\.palette) private var palette
@@ -90,7 +91,10 @@ struct ReviewCardArea: View {
             .onChange(of: session.showAnswer) { _, shown in
                 if shown { playNativeAudio() }
             }
-            .onChange(of: session.replayRequestID) { _, _ in playNativeAudio() }
+            .onChange(of: session.replayRequestID) { _, _ in playNativeAudio(force: true) }
+            .onChange(of: muteAudio) { _, muted in
+                if muted { nativeAudioPlayer.stop() }
+            }
             .onChange(of: nativeAudioPlayer.isPlaying) { _, playing in
                 if isNativeMode { session.updateAudioPlaying(playing) }
             }
@@ -184,6 +188,7 @@ struct ReviewCardArea: View {
                 CardWebView(
                     html: isBack ? session.backHTML : session.frontHTML,
                     cardCSS: session.cardCSS,
+                    autoplayEnabled: !muteAudio,
                     isAnswerSide: isBack,
                     cardOrdinal: session.currentCardOrdinal,
                     replayRequestID: session.replayRequestID,
@@ -209,7 +214,9 @@ struct ReviewCardArea: View {
     }
 
 
-    private func playNativeAudio() {
+    /// `force` is a deliberate replay tap; turning autoplay off only suppresses automatic playback.
+    private func playNativeAudio(force: Bool = false) {
+        guard force || !muteAudio else { return }
         guard case .native(let front, let back) = session.resolvedMode else { return }
         let files = session.showAnswer ? back.audioFiles : front.audioFiles
         guard !files.isEmpty else { return }

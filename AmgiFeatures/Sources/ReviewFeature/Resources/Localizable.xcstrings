@@ -142,7 +142,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "もう一度"
+            "value" : "Again"
           }
         },
         "ko" : {
@@ -562,7 +562,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "簡単"
+            "value" : "Easy"
           }
         },
         "ko" : {
@@ -646,7 +646,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正解"
+            "value" : "Good"
           }
         },
         "ko" : {
@@ -674,7 +674,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "難しい"
+            "value" : "Hard"
           }
         },
         "ko" : {
@@ -1439,6 +1439,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你已複習 %lld 張卡片"
+          }
+        }
+      }
+    },
+    "Autoplay card audio" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードの音声を自動で再生"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드 오디오 자동 재생"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动播放卡片音频"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動播放卡片音訊"
           }
         }
       }

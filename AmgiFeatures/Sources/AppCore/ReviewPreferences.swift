@@ -20,6 +20,7 @@ public enum ReaderThemeMode: String, CaseIterable, Identifiable {
 public enum ReviewPreferences {
     public enum Keys {
         public static let playAudioInSilentMode = "review_pref_play_audio_in_silent_mode"
+        public static let autoplayCardAudio = "review_pref_autoplay_card_audio"
         public static let showCorrectnessSymbols = "review_pref_show_correctness_symbols"
         public static let showAnswerButtons = "review_pref_show_answer_buttons"
         public static let cardRenderEngine = "review_pref_card_render_engine"

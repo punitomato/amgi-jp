@@ -100,6 +100,15 @@ struct CardWebView {
         config.defaultWebpagePreferences.allowsContentJavaScript = true
         config.setURLSchemeHandler(CardAssetScheme(), forURLScheme: CardAssetPath.scheme)
         config.userContentController.add(coordinator, name: "amgiAudioState")
+        // Let <audio> inside the card mix with other apps' music (and follow
+        // the silent switch) unless the user opted into playing in silent mode.
+        if !UserDefaults.standard.bool(forKey: ReviewPreferences.Keys.playAudioInSilentMode) {
+            config.userContentController.addUserScript(WKUserScript(
+                source: "try { if (navigator.audioSession) { navigator.audioSession.type = 'ambient'; } } catch (e) {}",
+                injectionTime: .atDocumentStart,
+                forMainFrameOnly: false
+            ))
+        }
         config.userContentController.add(coordinator, contentWorld: CardWebViewCoordinator.linkWorld, name: "amgiOpenLink")
         config.userContentController.addUserScript(WKUserScript(
             source: CardWebViewCoordinator.linkTapScript,

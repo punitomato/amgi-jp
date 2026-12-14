@@ -38,6 +38,8 @@ struct ReviewContent: View {
     let onDismiss: () -> Void
 
     @Environment(\.palette) private var palette
+    @Shared(.appStorage(ReviewPreferences.Keys.autoplayCardAudio))
+    private var autoplayCardAudio: Bool = true
     /// Supplied by the app root — see `EnvironmentValues.lookupPopup`. Keeping
     /// the popup itself out of this target is what keeps it off the Cxx chain.
     @Environment(\.lookupPopup) private var lookupPopup
@@ -73,6 +75,7 @@ struct ReviewContent: View {
                         showNextReviewTime: showNextReviewTime,
                         lookupHighlight: lookupHighlight,
                         shortcutsEnabled: keyboardActive,
+                        muteAudio: !autoplayCardAudio,
                         lookupQuery: $destination.lookupText
                     )
                 }
@@ -98,6 +101,15 @@ struct ReviewContent: View {
                     ToolbarItem(placement: .topBarTrailing) {
                         ReviewPositionCounter(session: session)
                     }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        var autoplay = Binding($autoplayCardAudio)
+                        autoplay.wrappedValue.toggle()
+                    } label: {
+                        Image(systemName: autoplayCardAudio ? "speaker.wave.2" : "speaker.slash.fill")
+                    }
+                    .accessibilityLabel(L("Autoplay card audio"))
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     ReviewUndoButton(session: session, shortcutEnabled: keyboardActive)

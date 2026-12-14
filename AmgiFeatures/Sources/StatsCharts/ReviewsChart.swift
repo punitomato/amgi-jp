@@ -34,7 +34,6 @@ public struct ReviewsChart: View {
     }
 
     private var entries: [ReviewEntry] {
-        let maxDay = period.days
         let types: [(String, KeyPath<ReviewCountsAndTimes.Reviews, Int>, Color)] = [
             (L("Learn"), \.learn, palette.cardStateNew),
             (L("Relearn"), \.relearn, palette.cardStateRelearn),
@@ -44,7 +43,7 @@ public struct ReviewsChart: View {
         ]
         var result: [ReviewEntry] = []
         for (day, rev) in reviews.count {
-            guard day <= 0, abs(day) <= maxDay else { continue }
+            guard StatsFormat.isInPeriod(day, period) else { continue }
             for (typeIndex, (name, kp, color)) in types.enumerated() {
                 let value = rev[keyPath: kp]
                 if value > 0 {
@@ -110,6 +109,10 @@ public struct ReviewsChart: View {
                     footerItem(L("Total"), value: "\(totalReviews(entries))")
                     footerItem(L("Avg/day"), value: String(format: "%.1f", avgPerDay(entries)))
                 }
+
+                Text(L("Learn: first time seen · Relearn: forgotten and relearned · Young: review, interval under 21 days · Mature: review, interval 21 days or more"))
+                    .amgiFont(.micro)
+                    .foregroundStyle(palette.textSecondary)
             }
         }
     }

@@ -31,6 +31,9 @@ struct ReviewSettingsView: View {
     @Shared(.appStorage(ReviewPreferences.Keys.playAudioInSilentMode))
     private var playAudioInSilentMode: Bool = false
 
+    @Shared(.appStorage(ReviewPreferences.Keys.autoplayCardAudio))
+    private var autoplayCardAudio: Bool = true
+
     var body: some View {
         SettingsPage {
             cardDisplaySection
@@ -102,6 +105,12 @@ struct ReviewSettingsView: View {
                     systemImage: "speaker.wave.2",
                     tone: .learning,
                     isOn: Binding($playAudioInSilentMode)
+                )
+                SettingsToggleRow(
+                    title: L("Autoplay card audio"),
+                    systemImage: "speaker.wave.2",
+                    tone: .learning,
+                    isOn: Binding($autoplayCardAudio)
                 )
             }
         }

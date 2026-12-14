@@ -72,7 +72,7 @@ final class VoiceRecorder {
         ]
         do {
             let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP])
+            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP, .mixWithOthers])
             try session.setActive(true)
             let recorder = try AVAudioRecorder(url: url, settings: settings)
             let delegate = RecorderDelegate { [weak self, weak recorder] in
@@ -144,7 +144,7 @@ final class VoiceRecorder {
         stopPlayback()
         do {
             let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, mode: .default)
+            try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
             try session.setActive(true)
             let player = try AVAudioPlayer(contentsOf: url)
             guard player.play() else {

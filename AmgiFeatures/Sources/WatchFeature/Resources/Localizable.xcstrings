@@ -136,7 +136,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "もう一度"
+            "value" : "Again"
           }
         },
         "ko" : {
@@ -444,7 +444,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正解"
+            "value" : "Good"
           }
         },
         "ko" : {
@@ -472,7 +472,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "習得"
+            "value" : "Learn"
           }
         },
         "ko" : {

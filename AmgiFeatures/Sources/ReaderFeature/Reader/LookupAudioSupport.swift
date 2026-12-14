@@ -34,7 +34,7 @@ enum LookupAudioDefaults {
     }
 
     static func resolvedPlaybackMode(_ raw: String) -> LookupAudioPlaybackMode {
-        LookupAudioPlaybackMode(rawValue: raw) ?? .interrupt
+        LookupAudioPlaybackMode(rawValue: raw) ?? .mix
     }
 }
 

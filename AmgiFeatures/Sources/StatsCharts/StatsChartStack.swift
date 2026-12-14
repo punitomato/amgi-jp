@@ -26,6 +26,7 @@ public struct StatsChartStack: View {
             HeatmapChartOptimized(reviews: graphs.reviews)
         }
         ReviewsChart(reviews: graphs.reviews, period: period)
+        StudyTimeChart(reviews: graphs.reviews, period: period)
         CardCountsChart(cardCounts: graphs.cardCounts)
         IntervalsChart(intervals: graphs.intervals)
         EaseChart(eases: graphs.eases)
