@@ -10,8 +10,9 @@ contains remote dependencies.
 
 ## Targets
 
-- **AmgiApp** (iOS) — links `RootFeature` and `IntentsFeature`, the WidgetKit
-  SDK, and the embedded `AmgiWidget`. `Sources/AmgiAppApp.swift` is 13 lines:
+- **AmgiApp** (iOS) — links `RootFeature`, `IntentsFeature`, and `AnkiClients`
+  (force-loaded for runtime dependency registrations), the WidgetKit SDK, and
+  the embedded `AmgiWidget`. `Sources/AmgiAppApp.swift` is 13 lines:
   `@main`, an `init` calling `AmgiRoot.bootstrap()`, a `body` returning
   `RootView()`. `Sources/Intents/AmgiShortcuts.swift` is the only other root
   file.
