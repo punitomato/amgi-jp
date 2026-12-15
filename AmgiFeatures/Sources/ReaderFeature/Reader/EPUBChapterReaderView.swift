@@ -184,7 +184,7 @@ struct EPUBChapterReaderView: View {
             EPUBPageViewControllerHost(
                 book: book,
                 chapterContents: model.chapterContents,
-                chapterIndex: Binding(get: { chapterIndex }, set: changeChapter),
+                chapterIndex: Binding(get: { chapterIndex }, set: { changeChapter($0) }),
                 styleTokens: styleTokens,
                 pendingRestoreFraction: position.restoreTarget,
                 pagingEnabled: lookupRequest == nil,
