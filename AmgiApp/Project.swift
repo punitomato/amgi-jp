@@ -42,6 +42,7 @@ let project = Project(
             ],
             entitlements: .file(path: "AmgiApp.entitlements"),
             dependencies: [
+                .project(target: "AnkiClients", path: .relativeToRoot(".")),
                 .project(target: "RootFeature", path: .relativeToRoot("AmgiFeatures")),
                 .project(target: "IntentsFeature", path: .relativeToRoot("AmgiFeatures")),
                 .sdk(name: "WidgetKit", type: .framework),
