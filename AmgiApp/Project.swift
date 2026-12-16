@@ -42,7 +42,6 @@ let project = Project(
             ],
             entitlements: .file(path: "AmgiApp.entitlements"),
             dependencies: [
-                .project(target: "AnkiClients", path: .relativeToRoot(".")),
                 .project(target: "RootFeature", path: .relativeToRoot("AmgiFeatures")),
                 .project(target: "IntentsFeature", path: .relativeToRoot("AmgiFeatures")),
                 .sdk(name: "WidgetKit", type: .framework),
@@ -51,7 +50,8 @@ let project = Project(
             settings: .settings(base: cxxSettings.merging([
                 // Live DependencyKey conformances are discovered at runtime and may
                 // otherwise be omitted when extracting members of this static archive.
-                "OTHER_LDFLAGS": "$(inherited) -Wl,-force_load,$(BUILT_PRODUCTS_DIR)/AnkiClients.framework/AnkiClients",
+                "ANKICLIENTS_LINK_DIR": "$(BUILT_PRODUCTS_DIR)",
+                "OTHER_LDFLAGS": "$(inherited) -Wl,-force_load,$(ANKICLIENTS_LINK_DIR)/AnkiClients.framework/AnkiClients",
                 "ASSETCATALOG_COMPILER_APPICON_NAME": "Dojang",
                 "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphone*]": "Handwritten DeepTeal Midnight Celadon Persimmon",
             ]) { _, value in value })
@@ -106,7 +106,8 @@ let project = Project(
             ],
             settings: .settings(base: [
                 "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
-                "OTHER_LDFLAGS": "$(inherited) -Wl,-force_load,$(BUILT_PRODUCTS_DIR)/AnkiClients.framework/AnkiClients",
+                "ANKICLIENTS_LINK_DIR": "$(BUILT_PRODUCTS_DIR)",
+                "OTHER_LDFLAGS": "$(inherited) -Wl,-force_load,$(ANKICLIENTS_LINK_DIR)/AnkiClients.framework/AnkiClients",
                 "SKIP_INSTALL": "YES",
             ])
         ),
