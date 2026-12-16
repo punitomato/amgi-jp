@@ -127,6 +127,7 @@ jobs:
             -archivePath "$RUNNER_TEMP/AmgiApp.xcarchive" \
             -destination 'generic/platform=iOS' \
             ONLY_ACTIVE_ARCH=NO \
+            COMPILATION_CACHE_ENABLE_CACHING=NO \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
